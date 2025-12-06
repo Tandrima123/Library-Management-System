@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Update Book / Movie</h3>
+
+<form method="post" class="row g-3 mb-4">
+  <div class="col-md-4">
+    <label class="form-label">Book Code</label>
+    <input name="code" type="text" class="form-control" value="{{ book.code if book }}">
+  </div>
+  <div class="col-12">
+    <button type="submit" name="search" class="btn btn-secondary">Search</button>
+  </div>
+</form>
+
+{% if book %}
+<form method="post" class="row g-3">
+  <input type="hidden" name="code" value="{{ book.code }}">
+  <div class="col-md-4">
+    <label class="form-label">Title</label>
+    <input name="title" type="text" class="form-control" value="{{ book.title }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Author</label>
+    <input name="author" type="text" class="form-control" value="{{ book.author }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Category</label>
+    <input name="category" type="text" class="form-control" value="{{ book.category }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Type</label>
+    <select name="item_type" class="form-select">
+      <option value="book" {% if book.item_type == 'book' %}selected{% endif %}>Book</option>
+      <option value="movie" {% if book.item_type == 'movie' %}selected{% endif %}>Movie</option>
+    </select>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Status</label>
+    <select name="status" class="form-select">
+      <option value="Available" {% if book.status == 'Available' %}selected{% endif %}>Available</option>
+      <option value="Issued" {% if book.status == 'Issued' %}selected{% endif %}>Issued</option>
+      <option value="Maintenance" {% if book.status == 'Maintenance' %}selected{% endif %}>Maintenance</option>
+    </select>
+  </div>
+  <div class="col-12">
+    <button type="submit" name="update" class="btn btn-primary">Update</button>
+  </div>
+</form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Update Membership</h3>
+
+<form method="post" class="row g-3 mb-4">
+  <div class="col-md-4">
+    <label class="form-label">Membership No</label>
+    <input name="membership_no" type="text" class="form-control" value="{{ member.membership_no if member }}">
+  </div>
+  <div class="col-12">
+    <button type="submit" name="search" class="btn btn-secondary">Search</button>
+  </div>
+</form>
+
+{% if member %}
+<form method="post" class="row g-3">
+  <input type="hidden" name="membership_no" value="{{ member.membership_no }}">
+  <div class="col-md-4">
+    <label class="form-label">Name</label>
+    <input name="name" type="text" class="form-control" value="{{ member.name }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Type</label>
+    <input name="type" type="text" class="form-control" value="{{ member.type }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Status</label>
+    <select name="status" class="form-select">
+      <option value="Active" {% if member.status == 'Active' %}selected{% endif %}>Active</option>
+      <option value="Inactive" {% if member.status == 'Inactive' %}selected{% endif %}>Inactive</option>
+    </select>
+  </div>
+  <div class="col-12">
+    <button type="submit" name="update" class="btn btn-primary">Update</button>
+  </div>
+</form>
+{% endif %}
+{% endblock %}

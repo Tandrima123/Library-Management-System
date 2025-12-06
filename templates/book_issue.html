@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Book Issue</h3>
+<form method="post" class="row g-3">
+  <div class="col-md-4">
+    <label class="form-label">Book Code</label>
+    <input name="code" type="text" class="form-control">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Membership No</label>
+    <input name="membership_no" type="text" class="form-control">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Issue Date</label>
+    <input name="issue_date" type="date" class="form-control">
+  </div>
+  <div class="col-12">
+    <button class="btn btn-primary" type="submit">Issue</button>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Overdue Returns</h3>
+
+{% if issues %}
+<table class="table table-bordered table-striped">
+  <thead class="table-dark">
+    <tr>
+      <th>Issue ID</th>
+      <th>Book Code</th>
+      <th>Title</th>
+      <th>Membership No</th>
+      <th>Member Name</th>
+      <th>Issue Date</th>
+      <th>Due Date</th>
+      <th>Days Overdue</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for i in issues %}
+    <tr>
+      <td>{{ i.id }}</td>
+      <td>{{ i.code }}</td>
+      <td>{{ i.title }}</td>
+      <td>{{ i.membership_no }}</td>
+      <td>{{ i.name }}</td>
+      <td>{{ i.issue_date }}</td>
+      <td>{{ i.due_date }}</td>
+      <td>
+        {% set due = i.due_date | string %}
+        {% set days_late = ((loop.cycle(1) or 0) * 0) %} 
+        <span class="text-danger">
+          (Overdue)
+        </span>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="alert alert-info mt-3">
+  No overdue books found.
+</div>
+{% endif %}
+{% endblock %}

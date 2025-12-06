@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Add Membership</h3>
+<form method="post" class="row g-3">
+  <div class="col-md-4">
+    <label class="form-label">Membership No</label>
+    <input name="membership_no" type="text" class="form-control">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Name</label>
+    <input name="name" type="text" class="form-control">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Type</label>
+    <input name="type" type="text" class="form-control" placeholder="Regular, Premium, etc.">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Start Date</label>
+    <input name="start_date" type="date" class="form-control">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Duration (months)</label>
+    <input name="duration_months" type="number" class="form-control" value="6">
+  </div>
+  <div class="col-12">
+    <button class="btn btn-primary" type="submit">Save</button>
+  </div>
+</form>
+{% endblock %}

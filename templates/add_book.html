@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Add Book / Movie</h3>
+<form method="post" class="row g-3">
+  <div class="col-md-4">
+    <label class="form-label">Code</label>
+    <input name="code" type="text" class="form-control" placeholder="e.g. SC(B/M)000001">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Title</label>
+    <input name="title" type="text" class="form-control">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Author</label>
+    <input name="author" type="text" class="form-control">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Category</label>
+    <input name="category" type="text" class="form-control">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Type</label>
+    <select name="item_type" class="form-select">
+      <option value="book">Book</option>
+      <option value="movie">Movie</option>
+    </select>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Cost</label>
+    <input name="cost" type="number" step="0.01" class="form-control">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Procurement Date</label>
+    <input name="procurement_date" type="date" class="form-control">
+  </div>
+  <div class="col-12">
+    <button class="btn btn-primary" type="submit">Save</button>
+  </div>
+</form>
+{% endblock %}

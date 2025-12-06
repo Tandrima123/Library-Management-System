@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+  <h2 class="text-center mb-4">📚 Admin Dashboard</h2>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0">
+        <div class="card-body text-center">
+          <h5 class="card-title">Books</h5>
+          <a href="{{ url_for('book_search') }}" class="btn btn-outline-primary w-100 mb-2">Book Available (Search)</a>
+          <a href="{{ url_for('add_book') }}" class="btn btn-outline-success w-100 mb-2">Add Book</a>
+          <a href="{{ url_for('update_book') }}" class="btn btn-outline-warning w-100 mb-2">Update Book</a>
+          <a href="{{ url_for('master_books') }}" class="btn btn-outline-secondary w-100">Master List of Books</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0">
+        <div class="card-body text-center">
+          <h5 class="card-title">Memberships</h5>
+          <a href="{{ url_for('add_membership') }}" class="btn btn-outline-success w-100 mb-2">Add Membership</a>
+          <a href="{{ url_for('update_membership') }}" class="btn btn-outline-warning w-100">Update Membership</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0">
+        <div class="card-body text-center">
+          <h5 class="card-title">Transactions</h5>
+          <a href="{{ url_for('book_issue') }}" class="btn btn-outline-primary w-100 mb-2">Book Issue</a>
+          <a href="{{ url_for('book_return') }}" class="btn btn-outline-danger w-100">Return Book</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0 mt-3">
+        <div class="card-body text-center">
+          <h5 class="card-title">Reports</h5>
+          <a href="{{ url_for('active_issues') }}" class="btn btn-outline-info w-100 mb-2">Active Issues</a>
+          <a href="{{ url_for('overdue_returns') }}" class="btn btn-outline-dark w-100">Overdue Returns</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0 mt-3">
+        <div class="card-body text-center">
+          <h5 class="card-title">User Management</h5>
+          <a href="{{ url_for('user_management') }}" class="btn btn-outline-success w-100">Manage Users</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

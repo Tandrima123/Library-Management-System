@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Master List of Books</h3>
+<table class="table table-bordered">
+  <thead>
+  <tr>
+    <th>Code</th>
+    <th>Title</th>
+    <th>Author</th>
+    <th>Category</th>
+    <th>Type</th>
+    <th>Status</th>
+    <th>Cost</th>
+    <th>Procurement Date</th>
+  </tr>
+  </thead>
+  <tbody>
+  {% for b in books %}
+  <tr>
+    <td>{{ b.code }}</td>
+    <td>{{ b.title }}</td>
+    <td>{{ b.author }}</td>
+    <td>{{ b.category }}</td>
+    <td>{{ b.item_type }}</td>
+    <td>{{ b.status }}</td>
+    <td>{{ b.cost }}</td>
+    <td>{{ b.procurement_date }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

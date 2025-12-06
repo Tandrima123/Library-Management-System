@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Book Available (Search)</h3>
+
+<form method="post" class="row g-3 mb-3">
+  <div class="col-md-4">
+    <label class="form-label">Title</label>
+    <input name="title" type="text" class="form-control">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Author</label>
+    <input name="author" type="text" class="form-control">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Category</label>
+    <input name="category" type="text" class="form-control">
+  </div>
+  <div class="col-12">
+    <button class="btn btn-primary" type="submit">Search</button>
+  </div>
+</form>
+
+{% if books %}
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Code</th>
+      <th>Title</th>
+      <th>Author</th>
+      <th>Category</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for b in books %}
+    <tr>
+      <td>{{ b.code }}</td>
+      <td>{{ b.title }}</td>
+      <td>{{ b.author }}</td>
+      <td>{{ b.category }}</td>
+      <td>{{ b.status }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}
